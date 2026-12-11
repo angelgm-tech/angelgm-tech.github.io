@@ -366,7 +366,7 @@ dialog#lb::backdrop { background: rgba(6, 9, 11, .88); }
 <footer>
   <div class="wrap foot">
     <span>Angel Garcia Martinez · San Jose, CA · angelgm.tech@gmail.com</span>
-    <span>Photos: HighCloudStudios and Addie's Photography · Built with Claude Code · Updated Nov 2026</span>
+    <span>Photos: HighCloudStudios and Addie's Photography · Built with Claude Code · Updated Dec 2026</span>
   </div>
 </footer>
 
@@ -522,6 +522,18 @@ const WORK = {
     body: ["A Flask app holds a 1,600+ item media library and 900+ saved Instagram and Facebook posts with their captions. It streams video straight from disk and saves mood boards.",
       "An AI agent sorted the posts onto topic shelves in reviewed batches, with contact sheets to check its picks; my own pick always wins."],
     chips: ["Flask", "Python", "LLM classification", "media streaming"] },
+  "booth-studio": { kicker: "HighCloudStudios · Creative tooling", title: "Layered photobooth templates, exported straight to the booth",
+    media: { checklist: ["Real layers: background, logo, art and live text that shrinks to fit", "Photo spots are named boxes, and each box's outline is the frame", "One command exports a dslrBooth template and a preview", "A self-check rejects stray holes, wrong sizes and mismatched photo slots"] },
+    body: ["Booth templates are usually flat images, so changing a date means redrawing. I set up an open-source design editor in Docker and wrote a Python exporter that turns any layered design into a template the dslrBooth app opens: it finds the photo boxes, cuts each window just inside its frame and writes the layout file.",
+      "An importer rebuilt hand-made event templates as editable designs with identical photo windows. I also fixed a bug in the editor itself (shapes jumped when several were resized together), with a regression test."],
+    result: "Templates for a client event in December 2026, each checked against known-good booth templates and a simulated print.",
+    chips: ["Python", "Pillow", "Docker", "TypeScript", "MCP", "GitHub Issues"] },
+  "scout": { kicker: "Personal project · Automation", title: "A rental-listing watcher that emails only what's new",
+    media: { checklist: ["Reads 4 listing sites politely: robots.txt checked, an honest name, no captcha workarounds", "Sites that block robots come in through my own saved-search alert emails", "Price history, gone-listing detection and scam flags", "A phone-friendly email with photo cards, capped at 8 a day"] },
+    body: ["A Python job runs every hour in the daytime. It reads each new listing once for laundry, parking and pet rules, hides the ones that clearly don't fit and ranks unknowns lower.",
+      "It remembers every price, notes drops, and notices when a listing disappears, with the reason (deleted, expired or flagged) and how long it lasted. Signs of a scam, like a price far under the market or the same ad at several addresses, get a flag."],
+    result: "Whole-run tests cover a site going down, a listing coming back and the daily email cap.",
+    chips: ["Python", "Gmail API", "HTML email", "Task Scheduler", "polite scraping"] },
   "comms": { kicker: "Communications · Programs", title: "Weekly email stories and a bilingual computer class",
     body: ["I build and send the weekly Foto Friday email to 6,000+ subscribers in Mailchimp, plus campaign emails and Squarespace event pages.",
       "In July 2026 I launched a bilingual computer class at Community Days, with my own slides, hands-on worksheets and QR-linked resources."],
@@ -531,7 +543,7 @@ const WORK = {
       "Backups and disaster-recovery plans keep client sites safe."],
     chips: ["WordPress", "Squarespace", "DNS", "SEO"] }
 };
-const ALL_WORK = ["photo-wall", "agent-team", "inventory", "points-engine", "paper-to-data", "reports", "guardrails", "market-data", "relay", "hss-promo", "runway", "it-ops", "inbox", "library", "comms", "web"];
+const ALL_WORK = ["photo-wall", "booth-studio", "agent-team", "inventory", "points-engine", "paper-to-data", "reports", "guardrails", "market-data", "relay", "hss-promo", "runway", "it-ops", "inbox", "library", "scout", "comms", "web"];
 
 /* ---------- Roles (match the résumé tabs) ---------- */
 const ROLES = {
@@ -545,13 +557,13 @@ const ROLES = {
     thesis: "I learn how the work really happens, then ship tools people actually use.",
     lede: "At Sunday Friends Foundation I turned paper sign-ins, spreadsheets and email threads into working systems for staff and 3,000+ families, released in small steps, each approved before it went live.",
     stats: [["12+", "releases of the inventory system in October 2026 alone"], ["650+", "basic-needs bags to 170+ families in Jul–Sep 2026"], ["1,000+", "families in a report where every number links to its sign-in scan"], ["2", "languages for support and training: English and Spanish"]],
-    work: ["inventory", "paper-to-data", "points-engine", "reports", "agent-team", "market-data", "comms", "web", "it-ops", "guardrails", "relay"],
+    work: ["inventory", "paper-to-data", "points-engine", "reports", "agent-team", "market-data", "booth-studio", "comms", "web", "it-ops", "guardrails", "relay"],
     skills: ["deploy", "agent", "software", "platforms", "people"], resume: "Angel-Garcia-Martinez-FDE-AI-Deployment-Engineer.pdf", tags: ["ai", "ops"] },
   "ai-ops": { pill: "AI Automation & Ops", title: "Operations & AI Automation Specialist", hero: "inventory",
     thesis: "I turn manual, repetitive work into systems that run on their own.",
     lede: "Points, inventory, attendance, reports and email for a nonprofit serving low-income families, automated with Claude Code, Python and Apps Script, with approval steps, tests and backups on every system.",
     stats: [["3,000+", "families scored automatically into tiers"], ["7,500+", "attendance records moved from paper into a database"], ["16,000+", "emails archived in approved batches, nothing deleted"], ["6,000+", "subscribers get the weekly email story I build"]],
-    work: ["agent-team", "points-engine", "inventory", "paper-to-data", "reports", "market-data", "relay", "inbox", "library", "comms", "it-ops", "photo-wall"],
+    work: ["agent-team", "points-engine", "inventory", "paper-to-data", "reports", "market-data", "relay", "inbox", "library", "scout", "comms", "it-ops", "photo-wall"],
     skills: ["agent", "software", "platforms", "shipping", "people"], resume: "Angel-Garcia-Martinez-AI-Automation-Ops.pdf", tags: ["ai", "ops"] },
   "it": { pill: "IT Support", title: "IT Support Specialist", hero: "guard",
     thesis: "The go-to tech person at every job since 2008.",
@@ -563,13 +575,13 @@ const ROLES = {
     thesis: "I build the tools behind the work, then make the work.",
     lede: "Scripted After Effects, Blender and Python pipelines that turn a folder of event photos into finished reels, plus the photography, video and design that go with them.",
     stats: [["66 s", "photo-wall recap built from a folder of prints by script"], ["7", "recap cuts delivered for one runway night"], ["1,600+", "items in the media library web app I built"], ["6,000+", "subscribers get the weekly email story I build"]],
-    work: ["photo-wall", "hss-promo", "runway", "library", "agent-team", "comms", "web", "inbox"],
+    work: ["photo-wall", "booth-studio", "hss-promo", "runway", "library", "agent-team", "comms", "web", "inbox"],
     skills: ["creative", "software", "web", "photo", "agent"], resume: "Angel-Garcia-Martinez-Creative-Technologist.pdf", tags: ["creative"] },
   "photo-video": { pill: "Photo & Video", title: "Event Photographer & Videographer", hero: "video",
     thesis: "Weddings, nightlife, runway and game day, from setup to delivery.",
     lede: "Wedding and event photography with Addie's Photography, and HighCloudStudios recaps that turn photobooth prints into animated photo walls.",
     stats: [["10 h", "wedding coverage with a second photographer"], ["200", "retouched photos delivered per wedding"], ["7", "runway recap cuts from one night"], ["9:16", "every recap also cut for phones and screens"]],
-    work: ["photo-wall", "runway", "hss-promo", "comms"],
+    work: ["photo-wall", "booth-studio", "runway", "hss-promo", "comms"],
     skills: ["photo", "creative", "people"], resume: "Angel-Garcia-Martinez-Photo-Video-Events.pdf", tags: ["creative"] },
   "cv": { pill: "Full CV", title: "Curriculum Vitae", hero: "video",
     thesis: "Technology, creative production and community, since 2008.",
