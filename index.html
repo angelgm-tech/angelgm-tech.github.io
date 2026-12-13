@@ -197,6 +197,10 @@ body[data-role="photo-video"] #reel { order: 2; } body[data-role="photo-video"] 
 .player h3 { font: 700 17px/1.25 var(--font-display); margin: 12px 0 4px; }
 .player p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .player.focus .phone { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.reel.land { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
+@media (max-width: 620px) { .reel.land { grid-template-columns: minmax(0, 1fr); } }
+.phone.land { aspect-ratio: 16 / 9; border-radius: 14px; }
+.reel .span { grid-column: 1 / -1; }
 .studio-sig { display: flex; align-items: center; gap: 12px; }
 .studio-sig img { width: 52px; height: 52px; border-radius: 10px; border: 1px solid var(--rule); object-fit: cover; }
 
@@ -295,8 +299,8 @@ dialog#lb::backdrop { background: rgba(6, 9, 11, .88); }
 
   <section class="block" id="reel" aria-labelledby="reel-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="reel-h">Video reel</h2><span class="tag">HighCloudStudios · 9:16</span></div>
-      <p class="sec-note">Event recaps cut for phones. Tap a video to play it with sound.</p>
+      <div class="sec-head"><h2 id="reel-h">Video reel</h2><span class="tag">HighCloudStudios · 9:16 + 16:9</span></div>
+      <p class="sec-note">Event recaps cut for phones, plus business promos and event films. Tap a video to play it with sound.</p>
       <div class="reel">
         <div class="player" id="p-oakland">
           <div class="phone"><video controls playsinline preload="none" poster="media/v/poster-oakland.webp" aria-label="Oakland Roots SC game-day photobooth recap, 66 seconds"><source src="media/v/oakland-roots-photo-wall.mp4" type="video/mp4"></video></div>
@@ -313,7 +317,34 @@ dialog#lb::backdrop { background: rgba(6, 9, 11, .88); }
           <h3>TNBA Runway · Phil Q</h3>
           <p>Fast cuts with film and glitch textures, closed with the studio card. 22 s.</p>
         </div>
-        <div class="player" id="p-hss">
+        <div class="player" id="p-club">
+          <div class="phone"><video controls playsinline preload="none" poster="media/v/poster-club-night-madarae.webp" aria-label="Club night recap at Madarae, 56 seconds"><source src="media/v/club-night-madarae.mp4" type="video/mp4"></video></div>
+          <h3>Club night at Madarae</h3>
+          <p>Nightlife recap: hosts, DJ, crowd and neon, cut for Stories. 56 s.</p>
+        </div>
+      </div>
+      <div class="reel land">
+        <div class="player" id="p-azucar">
+          <div class="phone land"><video controls playsinline preload="none" poster="media/v/poster-azucar-promo.webp" aria-label="Azúcar Entertainment event promo, 60 seconds"><source src="media/v/azucar-promo.mp4" type="video/mp4"></video></div>
+          <h3>Azúcar Entertainment promo</h3>
+          <p>Event promo for a DJ and entertainment company: folklórico dancers, an LED robot and a glow-stick finale. 60 s.</p>
+        </div>
+        <div class="player" id="p-bagicha">
+          <div class="phone land"><video controls playsinline preload="none" poster="media/v/poster-bagicha-promo.webp" aria-label="Bagicha Indoor Plantscape brand promo, 60 seconds"><source src="media/v/bagicha-promo.mp4" type="video/mp4"></video></div>
+          <h3>Bagicha Indoor Plantscape promo</h3>
+          <p>Brand promo for an indoor plant-design company: the team at work, close-ups and a logo close. 60 s.</p>
+        </div>
+        <div class="player" id="p-dysphoric">
+          <div class="phone land"><video controls playsinline preload="none" poster="media/v/poster-dysphoric-popup.webp" aria-label="Dysphoric Magazine pop-up recap, 34 seconds"><source src="media/v/dysphoric-popup.mp4" type="video/mp4"></video></div>
+          <h3>Dysphoric Magazine pop-up</h3>
+          <p>Art and fashion pop-up recap: artists, vendors, a DJ set and the photobooth. 34 s.</p>
+        </div>
+        <div class="player" id="p-decor">
+          <div class="phone land"><video controls playsinline preload="none" poster="media/v/poster-wedding-decor.webp" aria-label="Wedding reception decor film, 38 seconds"><source src="media/v/wedding-decor.mp4" type="video/mp4"></video></div>
+          <h3>Wedding décor film</h3>
+          <p>Reception details: floral arches, chandeliers, the cake and table settings. 38 s.</p>
+        </div>
+        <div class="player span" id="p-hss">
           <div class="yt">
             <span class="len">90 S · AFTER EFFECTS · 16:9 + 9:16</span>
             <b>Holiday Shopping Spree 2026 campaign reel</b>
